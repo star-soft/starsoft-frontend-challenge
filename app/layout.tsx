@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 import { ProviderTheme } from "./providers/theme-provider";
 import { Header } from "./components/header";
+import { ReactQueryClientProvider } from "./providers/react-query";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -40,8 +41,10 @@ export default function RootLayout({
       <body className={`${poppins.className} antialiased`}>
         <StyledComponentsRegistry>
           <ProviderTheme>
-            <Header />
-            {children}
+            <ReactQueryClientProvider>
+              <Header />
+              {children}
+            </ReactQueryClientProvider>
           </ProviderTheme>
         </StyledComponentsRegistry>
       </body>
