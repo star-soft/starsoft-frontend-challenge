@@ -25,7 +25,7 @@ export function Card(product: Product) {
         <div className="price">
           <Image src="/ellipse.png" alt="" width={29} height={29} />
           <p>
-            <strong>32 ETH</strong>
+            <strong>{Number(product.price).toFixed(0)} ETH</strong>
           </p>
         </div>
       </ContentDescription>
