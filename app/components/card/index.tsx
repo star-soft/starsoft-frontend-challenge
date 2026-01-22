@@ -1,13 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Button,
-  CardContainer,
-  ContainerImage,
-  ContentDescription,
-} from "./styles";
+import { CardContainer, ContainerImage, ContentDescription } from "./styles";
 import { Product } from "@/app/types/products";
+import { Button } from "../ui/button";
 
 export function Card(product: Product) {
   return (
