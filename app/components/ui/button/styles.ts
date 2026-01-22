@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const BaseButton = styled.div<{ variant: "primary" | "secondary" }>`
+export const BaseButton = styled.button<{ variant: "primary" | "secondary" }>`
   margin-top: 20px;
   background: ${(props) =>
     props.variant === "primary"
@@ -13,6 +13,9 @@ export const BaseButton = styled.div<{ variant: "primary" | "secondary" }>`
   text-align: center;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  color: ${(props) => props.theme["base-title"]};
+  border: none;
 
   &:hover {
     opacity: 0.8;
