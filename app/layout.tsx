@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 import { ProviderTheme } from "./providers/theme-provider";
+import { Header } from "./components/header";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -38,7 +39,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.className} antialiased`}>
         <StyledComponentsRegistry>
-          <ProviderTheme>{children}</ProviderTheme>
+          <ProviderTheme>
+            <Header />
+            {children}
+          </ProviderTheme>
         </StyledComponentsRegistry>
       </body>
     </html>
