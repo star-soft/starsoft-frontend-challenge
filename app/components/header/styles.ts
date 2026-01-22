@@ -5,6 +5,9 @@ export const ContainerHeader = styled.div`
   display: flex;
   justify-content: space-between;
   border-bottom: 1px solid #ffffff36;
+  position: fixed;
+  width: 100%;
+  top: 0;
 `;
 
 export const ContainerBag = styled.div`
