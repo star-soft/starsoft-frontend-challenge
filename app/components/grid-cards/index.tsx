@@ -1,46 +1,23 @@
 "use client";
 
-import { InfiniteData, useInfiniteQuery } from "@tanstack/react-query";
 import { FootherButton, GridContainer } from "./style";
-import { ProductsResponse } from "@/app/types/products";
 import { Card } from "../card";
-import { ProductService } from "@/app/services/product";
 import { Button } from "../ui/button";
+import { useProduct } from "@/app/hooks/use-product";
+import { SkeletronProduct } from "../skeletron-product";
 
 export function GridCards() {
-  const { data, fetchNextPage, hasNextPage } = useInfiniteQuery<
-    ProductsResponse,
-    Error,
-    InfiniteData<ProductsResponse>,
-    string[],
-    number
-  >({
-    queryKey: ["product"],
-    initialPageParam: 1,
-    queryFn: ({ pageParam }) => ProductService.getProducts(pageParam),
-
-    getNextPageParam: (lastPage, allPages) => {
-      const totalLoaded = allPages.reduce(
-        (acc, page) => acc + page.products.length,
-        0,
-      );
-
-      return totalLoaded < lastPage.count ? allPages.length + 1 : undefined;
-    },
-  });
-
-  const products = data?.pages.flatMap((page) => page.products) ?? [];
-
-  const total = data?.pages[0]?.count ?? 0;
-
-  const loaded =
-    data?.pages.reduce((acc, page) => acc + page.products.length, 0) ?? 0;
-
-  const progress = total ? Math.min((loaded / total) * 100, 100) : 0;
+  const { products, fetchNextPage, hasNextPage, progress, isLoading } =
+    useProduct();
 
   return (
     <>
       <GridContainer>
+        {isLoading &&
+          products.length === 0 &&
+          Array.from({ length: 8 }).map((_, index) => (
+            <SkeletronProduct key={index} />
+          ))}
         {products.map((product) => (
           <Card key={product.id} {...product} />
         ))}
@@ -49,7 +26,11 @@ export function GridCards() {
       <FootherButton>
         <div className="progress-bar" style={{ width: `${progress}%` }} />
         <Button onClick={() => fetchNextPage()} variant="secondary">
-          {hasNextPage ? "Carregar mais" : "Você já viu tudo"}
+          {isLoading
+            ? "Carregando..."
+            : hasNextPage
+              ? "Carregar mais"
+              : "Você já viu tudo"}
         </Button>
       </FootherButton>
     </>
