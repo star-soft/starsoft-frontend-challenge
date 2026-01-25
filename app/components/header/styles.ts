@@ -14,6 +14,7 @@ export const ContainerBag = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
+  position: relative;
 
   & p {
     font-size: 20px;
