@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 export const BaseButton = styled.button<{ variant: "primary" | "secondary" }>`
-  margin-top: 20px;
   background: ${(props) =>
     props.variant === "primary"
       ? props.theme["base-button"]

@@ -16,10 +16,14 @@ export const ContainerImage = styled.div`
   background: ${(props) => props.theme["base-card-image"]};
   padding: 26px 0;
   border-radius: 8px;
+
+  & img {
+    border-radius: 8px;
+  }
 `;
 
 export const ContentDescription = styled.div`
-  margin-top: 25px;
+  margin: 25px 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -47,6 +51,7 @@ export const ContentDescription = styled.div`
   & div.price {
     display: flex;
     align-items: center;
+    color: red;
     gap: 10px;
 
     & p {
