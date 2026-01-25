@@ -24,7 +24,9 @@ export function GridCards() {
       </GridContainer>
 
       <FootherButton>
-        <div className="progress-bar" style={{ width: `${progress}%` }} />
+        <div className="content_bar">
+          <div className="progress-bar" style={{ width: `${progress}%` }} />
+        </div>
         <Button onClick={() => fetchNextPage()} variant="secondary">
           {isLoading
             ? "Carregando..."
