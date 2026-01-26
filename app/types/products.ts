@@ -10,3 +10,8 @@ export type ProductsResponse = {
   products: Product[];
   count: number;
 };
+
+export type CartItem = {
+  product: Product;
+  quantity: number;
+};

@@ -4,8 +4,19 @@ import Image from "next/image";
 import { CardContainer, ContainerImage, ContentDescription } from "./styles";
 import { Product } from "@/app/types/products";
 import { Button } from "../ui/button";
+import { addProductToCart } from "@/app/store/reducers/cart.action";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 
 export function Card(product: Product) {
+  const { cart } = useAppSelector((state) => state.cartReducer);
+  const dispacth = useAppDispatch();
+
+  function handleByProduct() {
+    dispacth(addProductToCart(product));
+  }
+
+  const isInCart = cart.find((item) => item.product.id === product.id);
+
   return (
     <CardContainer>
       <ContainerImage>
@@ -30,7 +41,12 @@ export function Card(product: Product) {
         </div>
       </ContentDescription>
 
-      <Button variant="primary">COMPRAR</Button>
+      <Button
+        onClick={handleByProduct}
+        variant={isInCart ? "primary" : "secondary"}
+      >
+        {isInCart ? "Adicionado ao carrinho" : "COMPRAR"}
+      </Button>
     </CardContainer>
   );
 }

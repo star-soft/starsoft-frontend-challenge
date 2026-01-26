@@ -4,6 +4,7 @@ import StyledComponentsRegistry from "./lib/registry";
 import { ProviderTheme } from "./providers/theme-provider";
 import { Header } from "./components/header";
 import { ReactQueryClientProvider } from "./providers/react-query";
+import { ProviderRedux } from "./providers/provider-redux";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -40,12 +41,14 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.className} antialiased`}>
         <StyledComponentsRegistry>
-          <ProviderTheme>
-            <ReactQueryClientProvider>
-              <Header />
-              {children}
-            </ReactQueryClientProvider>
-          </ProviderTheme>
+          <ProviderRedux>
+            <ProviderTheme>
+              <ReactQueryClientProvider>
+                <Header />
+                {children}
+              </ReactQueryClientProvider>
+            </ProviderTheme>
+          </ProviderRedux>
         </StyledComponentsRegistry>
       </body>
     </html>

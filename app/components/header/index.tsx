@@ -4,9 +4,12 @@ import Image from "next/image";
 import { ContainerHeader, ContainerBag } from "./styles";
 import { useState } from "react";
 import { Checkout } from "../checkout";
+import { useAppSelector } from "@/app/hooks/redux";
 
 export function Header() {
   const [open, setIsOpen] = useState(false);
+  const teste = useAppSelector((state) => state.cartReducer);
+  console.log(teste);
 
   return (
     <ContainerHeader>

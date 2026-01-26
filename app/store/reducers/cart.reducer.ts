@@ -1,0 +1,46 @@
+import { CartItem } from "@/app/types/products";
+import { CartActionTypes } from "./cart.action-types";
+import { CartActions } from "./cart.action";
+
+interface InitialState {
+  cart: CartItem[];
+  productTotalPrice: number;
+}
+
+const initialState: InitialState = {
+  cart: [],
+  productTotalPrice: 0,
+};
+
+export const cartReducer = (
+  state = initialState,
+  action: CartActions,
+): InitialState => {
+  switch (action.type) {
+    case CartActionTypes.addProductToCart: {
+      const product = action.payload;
+      const productInCart = state.cart.find(
+        (item) => item.product.id === product.id,
+      );
+
+      if (productInCart) {
+        return {
+          ...state,
+          cart: state.cart.map((item) =>
+            item.product.id === product.id
+              ? { ...item, quantity: item.quantity + 1 }
+              : item,
+          ),
+        };
+      }
+      return {
+        ...state,
+        cart: [...state.cart, { product, quantity: 1 }],
+      };
+    }
+
+    default:
+      return { ...state };
+      break;
+  }
+};
