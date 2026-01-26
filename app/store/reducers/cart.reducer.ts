@@ -56,7 +56,7 @@ export const cartReducer = (
       };
 
     default:
-      return { ...state };
+      return state;
       break;
   }
 };
