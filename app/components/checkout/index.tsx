@@ -6,7 +6,8 @@ import {
   ContentFinished,
 } from "./styles";
 import { Button } from "../ui/button";
-import { useAppSelector } from "@/app/hooks/redux";
+import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
+import { updateQuantity } from "@/app/store/reducers/cart.action";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -14,6 +15,7 @@ type CheckouProps = {
 
 export function Checkout({ CloseModal }: CheckouProps) {
   const { cart } = useAppSelector((state) => state.cartReducer);
+  const dispatch = useAppDispatch();
 
   return (
     <ContainerCheckout>
@@ -67,9 +69,31 @@ export function Checkout({ CloseModal }: CheckouProps) {
 
                     <div className="foother">
                       <div className="content_buttons">
-                        <button>-</button>
+                        <button
+                          onClick={() =>
+                            dispatch(
+                              updateQuantity({
+                                productId: product.id,
+                                quantity: quantity - 1,
+                              }),
+                            )
+                          }
+                        >
+                          -
+                        </button>
                         <strong>{quantity}</strong>
-                        <button>+</button>
+                        <button
+                          onClick={() =>
+                            dispatch(
+                              updateQuantity({
+                                productId: product.id,
+                                quantity: quantity + 1,
+                              }),
+                            )
+                          }
+                        >
+                          +
+                        </button>
                       </div>
 
                       <button className="trash">

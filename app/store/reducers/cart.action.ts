@@ -11,4 +11,20 @@ export const addProductToCart = (payload: Product): AddProductToCartAction => ({
   payload,
 });
 
-export type CartActions = AddProductToCartAction;
+interface UpdateQuantityProductAction {
+  type: typeof CartActionTypes.updateQuantity;
+  payload: {
+    productId: number;
+    quantity: number;
+  };
+}
+
+export const updateQuantity = (payload: {
+  productId: number;
+  quantity: number;
+}): UpdateQuantityProductAction => ({
+  type: CartActionTypes.updateQuantity,
+  payload,
+});
+
+export type CartActions = AddProductToCartAction | UpdateQuantityProductAction;

@@ -38,6 +38,18 @@ export const cartReducer = (
         cart: [...state.cart, { product, quantity: 1 }],
       };
     }
+    case CartActionTypes.updateQuantity: {
+      return {
+        ...state,
+        cart: state.cart
+          .map((item) =>
+            item.product.id === action.payload.productId
+              ? { ...item, quantity: action.payload.quantity }
+              : item,
+          )
+          .filter((product) => product.quantity > 0),
+      };
+    }
 
     default:
       return { ...state };
