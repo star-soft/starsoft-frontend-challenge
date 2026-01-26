@@ -9,25 +9,49 @@ import {
 import { Button } from "../ui/button";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 import {
+  clearCart,
   removeProduct,
   updateQuantity,
 } from "@/app/store/reducers/cart.action";
 import { toast } from "sonner";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
+import { useState } from "react";
+import { Loader } from "lucide-react";
 
 type CheckouProps = {
   CloseModal: () => void;
 };
 
+type BuyStatus = "loading" | "success" | "default";
+
 export function Checkout({ CloseModal }: CheckouProps) {
   const { cart } = useAppSelector((state) => state.cartReducer);
+  const [buyStatus, setbuyStatus] = useState<BuyStatus>("default");
   const productsTotalPrice = useAppSelector(selectProductsTotalPrice);
   const dispatch = useAppDispatch();
 
   function handleRemoveProduct(productId: number) {
     dispatch(removeProduct(productId));
     toast.success("Produto removido");
+  }
+
+  function handleFinishedBuy() {
+    setbuyStatus("loading");
+
+    const successTimeOut = setTimeout(() => {
+      setbuyStatus("success");
+    }, 2000);
+
+    const clearTimeoutDefault = setTimeout(() => {
+      dispatch(clearCart());
+      setbuyStatus("default");
+    }, 4000);
+
+    return () => {
+      clearTimeout(successTimeOut);
+      clearTimeout(clearTimeoutDefault);
+    };
   }
 
   return (
@@ -67,7 +91,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                   <div className="image">
                     <Image
                       src={product.image}
-                      alt=""
+                      alt={product.name}
                       width={139}
                       height={139}
                     />
@@ -146,7 +170,19 @@ export function Checkout({ CloseModal }: CheckouProps) {
                   <p>{formatToFixedNumber(productsTotalPrice)} ETH</p>
                 </div>
               </div>
-              <Button variant="primary">FINALIZAR COMPRA</Button>
+              <Button
+                variant="primary"
+                onClick={handleFinishedBuy}
+                disabled={buyStatus === "success"}
+              >
+                {buyStatus === "success" ? (
+                  "COMPRA FINALIZADA!"
+                ) : (
+                  <div className="flex_btn">
+                    {buyStatus === "loading" && <Loader />} FINALIZAR COMPRA
+                  </div>
+                )}
+              </Button>
             </ContentFinished>
           ) : (
             <EmptyCart>

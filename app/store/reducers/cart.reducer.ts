@@ -55,6 +55,11 @@ export const cartReducer = (
         cart: state.cart.filter(({ product }) => product.id !== action.payload),
       };
 
+    case CartActionTypes.clearCart:
+      return {
+        cart: [],
+      };
+
     default:
       return state;
       break;

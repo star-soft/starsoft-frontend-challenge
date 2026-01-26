@@ -210,6 +210,26 @@ export const ContentFinished = styled.div`
       }
     }
   }
+
+  .flex_btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    & svg {
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  }
 `;
 
 export const EmptyCart = styled.div`

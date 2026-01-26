@@ -37,7 +37,16 @@ export const removeProduct = (payload: number): RemoveProductToCartAction => ({
   payload,
 });
 
+interface ClearCartAction {
+  type: typeof CartActionTypes.clearCart;
+}
+
+export const clearCart = (): ClearCartAction => ({
+  type: CartActionTypes.clearCart,
+});
+
 export type CartActions =
   | AddProductToCartAction
   | UpdateQuantityProductAction
-  | RemoveProductToCartAction;
+  | RemoveProductToCartAction
+  | ClearCartAction;
