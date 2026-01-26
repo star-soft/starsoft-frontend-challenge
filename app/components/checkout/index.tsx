@@ -13,6 +13,7 @@ import {
   updateQuantity,
 } from "@/app/store/reducers/cart.action";
 import { toast } from "sonner";
+import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -20,6 +21,7 @@ type CheckouProps = {
 
 export function Checkout({ CloseModal }: CheckouProps) {
   const { cart } = useAppSelector((state) => state.cartReducer);
+  const productsTotalPrice = useAppSelector(selectProductsTotalPrice);
   const dispatch = useAppDispatch();
 
   function handleRemoveProduct(productId: number) {
@@ -140,7 +142,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                 <div className="total">Total</div>
                 <div className="flex">
                   <Image src="/ellipse.png" alt="" width={29} height={29} />
-                  <p>12 ETH</p>
+                  <p>{Number(productsTotalPrice).toFixed(0)} ETH</p>
                 </div>
               </div>
               <Button variant="primary">FINALIZAR COMPRA</Button>

@@ -4,12 +4,10 @@ import { CartActions } from "./cart.action";
 
 interface InitialState {
   cart: CartItem[];
-  productTotalPrice: number;
 }
 
 const initialState: InitialState = {
   cart: [],
-  productTotalPrice: 0,
 };
 
 export const cartReducer = (
