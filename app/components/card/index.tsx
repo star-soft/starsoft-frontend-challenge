@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { addProductToCart } from "@/app/store/reducers/cart.action";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 import { toast } from "sonner";
+import { formatToFixedNumber } from "@/app/helpers/format-number";
 
 export function Card(product: Product) {
   const { cart } = useAppSelector((state) => state.cartReducer);
@@ -38,7 +39,7 @@ export function Card(product: Product) {
         <div className="price">
           <Image src="/ellipse.png" alt="" width={29} height={29} />
           <p>
-            <strong>{Number(product.price).toFixed(0)} ETH</strong>
+            <strong>{formatToFixedNumber(product.price)} ETH</strong>
           </p>
         </div>
       </ContentDescription>

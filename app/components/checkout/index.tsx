@@ -14,6 +14,7 @@ import {
 } from "@/app/store/reducers/cart.action";
 import { toast } from "sonner";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
+import { formatToFixedNumber } from "@/app/helpers/format-number";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -76,7 +77,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                     <p className="description">{product.description}</p>
                     <div className="price">
                       <Image src="/ellipse.png" alt="" width={29} height={29} />
-                      <strong>{Number(product.price).toFixed(0)} ETH</strong>
+                      <strong>{formatToFixedNumber(product.price)} ETH</strong>
                     </div>
 
                     <div className="foother">
@@ -142,7 +143,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                 <div className="total">Total</div>
                 <div className="flex">
                   <Image src="/ellipse.png" alt="" width={29} height={29} />
-                  <p>{Number(productsTotalPrice).toFixed(0)} ETH</p>
+                  <p>{formatToFixedNumber(productsTotalPrice)} ETH</p>
                 </div>
               </div>
               <Button variant="primary">FINALIZAR COMPRA</Button>
