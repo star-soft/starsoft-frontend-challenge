@@ -18,6 +18,7 @@ import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
 import { Loader } from "lucide-react";
+import { createPortal } from "react-dom";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -54,7 +55,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
     };
   }
 
-  return (
+  return createPortal(
     <ContainerCheckout>
       <div className="content">
         <div className="header">
@@ -196,6 +197,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
           )}
         </ContanerCards>
       </div>
-    </ContainerCheckout>
+    </ContainerCheckout>,
+    document.body,
   );
 }

@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const ContainerCheckout = styled.div`
   background: #232323;
-  position: absolute;
+  position: fixed;
   right: 0;
   top: 0;
   max-width: 679px;
