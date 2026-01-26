@@ -5,6 +5,7 @@ import { ContainerHeader, ContainerBag } from "./styles";
 import { useState } from "react";
 import { Checkout } from "../checkout";
 import { useAppSelector } from "@/app/hooks/redux";
+import { AnimatePresence } from "motion/react";
 
 export function Header() {
   const [open, setIsOpen] = useState(false);
@@ -21,7 +22,11 @@ export function Header() {
         <p>{cart.length}</p>
       </ContainerBag>
 
-      {open && <Checkout CloseModal={() => setIsOpen(false)} />}
+      <AnimatePresence>
+        {open && (
+          <Checkout key="checkout" CloseModal={() => setIsOpen(false)} />
+        )}
+      </AnimatePresence>
     </ContainerHeader>
   );
 }

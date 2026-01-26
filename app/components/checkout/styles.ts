@@ -1,6 +1,7 @@
+import { motion } from "framer-motion";
 import styled from "styled-components";
 
-export const ContainerCheckout = styled.div`
+export const ContainerCheckout = styled(motion.aside)`
   background: #232323;
   position: fixed;
   right: 0;
