@@ -153,6 +153,13 @@ export const Cart = styled.div`
             font-size: 16px;
           }
 
+          .count_wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+
           strong {
             font-size: 14px;
           }

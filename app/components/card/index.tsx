@@ -8,6 +8,7 @@ import { addProductToCart } from "@/app/store/reducers/cart.action";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 import { toast } from "sonner";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
+import { motion } from "framer-motion";
 
 export function Card(product: Product) {
   const { cart } = useAppSelector((state) => state.cartReducer);
@@ -23,12 +24,27 @@ export function Card(product: Product) {
   return (
     <CardContainer>
       <ContainerImage>
-        <Image
-          src={product.image}
-          alt={product.name}
-          width={210}
-          height={195}
-        />
+        <motion.div
+          whileHover={{
+            scale: [null, 1, 1.1],
+            transition: {
+              duration: 0.5,
+              times: [0, 0.2, 1],
+              ease: ["easeInOut", "easeOut"],
+            },
+          }}
+          transition={{
+            duration: 0.3,
+            ease: "easeOut",
+          }}
+        >
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={210}
+            height={195}
+          />
+        </motion.div>
       </ContainerImage>
       <ContentDescription>
         <div>

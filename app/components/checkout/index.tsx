@@ -20,6 +20,7 @@ import { useState } from "react";
 import { Loader } from "lucide-react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
+import CartCount from "../cart-count";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -120,7 +121,10 @@ export function Checkout({ CloseModal }: CheckouProps) {
                       </div>
 
                       <div className="foother">
-                        <div className="content_buttons">
+                        <div
+                          className="content_buttons"
+                          style={{ position: "relative" }}
+                        >
                           <button
                             onClick={() =>
                               dispatch(
@@ -133,7 +137,9 @@ export function Checkout({ CloseModal }: CheckouProps) {
                           >
                             -
                           </button>
-                          <strong>{quantity}</strong>
+                          <div className="count_wrapper">
+                            <CartCount count={quantity} />
+                          </div>
                           <button
                             onClick={() =>
                               dispatch(
