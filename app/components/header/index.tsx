@@ -8,16 +8,17 @@ import { useAppSelector } from "@/app/hooks/redux";
 
 export function Header() {
   const [open, setIsOpen] = useState(false);
-  const teste = useAppSelector((state) => state.cartReducer);
-  console.log(teste);
+  const { cart } = useAppSelector((state) => state.cartReducer);
 
   return (
     <ContainerHeader>
       <Image src="/logo.png" alt="" width={101} height={38} />
 
       <ContainerBag>
-        <Image src="/bag.png" alt="" width={33} height={33} />
-        <button onClick={() => setIsOpen(!open)}>0</button>
+        <button onClick={() => setIsOpen(!open)}>
+          <Image src="/bag.png" alt="" width={33} height={33} />
+        </button>
+        <p>{cart.length}</p>
       </ContainerBag>
 
       {open && <Checkout CloseModal={() => setIsOpen(false)} />}

@@ -6,12 +6,15 @@ import {
   ContentFinished,
 } from "./styles";
 import { Button } from "../ui/button";
+import { useAppSelector } from "@/app/hooks/redux";
 
 type CheckouProps = {
   CloseModal: () => void;
 };
 
 export function Checkout({ CloseModal }: CheckouProps) {
+  const { cart } = useAppSelector((state) => state.cartReducer);
+
   return (
     <ContainerCheckout>
       <div className="content">
@@ -42,108 +45,57 @@ export function Checkout({ CloseModal }: CheckouProps) {
         </div>
 
         <ContanerCards>
-          <Cart>
-            <div className="content">
-              <div className="image">
-                <Image
-                  src="https://softstar.s3.amazonaws.com/items/backpack.png"
-                  alt=""
-                  width={139}
-                  height={139}
-                />
-              </div>
-              <div className="content_info">
-                <h3 className="title">title</h3>
-                <p className="description">
-                  Uma lâmina curva, afiada como o olhar de um predador, forjada
-                  por habilidosos artesãos orientais. Ideal para ataques
-                  furtivos e cortes precisos em combate corpo a corpo.
-                </p>
-                <div className="price">
-                  <Image src="/ellipse.png" alt="" width={29} height={29} />
-                  <strong>12 ETH</strong>
-                </div>
-
-                <div className="foother">
-                  <div className="content_buttons">
-                    <button>-</button>
-                    <strong>0</strong>
-                    <button>+</button>
+          {cart.map(({ product, quantity }) => {
+            return (
+              <Cart key={product.id}>
+                <div className="content">
+                  <div className="image">
+                    <Image
+                      src={product.image}
+                      alt=""
+                      width={139}
+                      height={139}
+                    />
                   </div>
+                  <div className="content_info">
+                    <h3 className="title">{product.name}</h3>
+                    <p className="description">{product.description}</p>
+                    <div className="price">
+                      <Image src="/ellipse.png" alt="" width={29} height={29} />
+                      <strong>{Number(product.price).toFixed(0)} ETH</strong>
+                    </div>
 
-                  <button className="trash">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      className=""
-                    >
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                      <path d="M3 6h18" />
-                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </Cart>
-          <Cart>
-            <div className="content">
-              <div className="image">
-                <Image
-                  src="https://softstar.s3.amazonaws.com/items/backpack.png"
-                  alt=""
-                  width={139}
-                  height={139}
-                />
-              </div>
-              <div className="content_info">
-                <h3 className="title">title</h3>
-                <p className="description">
-                  Uma lâmina curva, afiada como o olhar de um predador, forjada
-                  por habilidosos artesãos orientais. Ideal para ataques
-                  furtivos e cortes precisos em combate corpo a corpo.
-                </p>
-                <div className="price">
-                  <Image src="/ellipse.png" alt="" width={29} height={29} />
-                  <strong>12 ETH</strong>
-                </div>
+                    <div className="foother">
+                      <div className="content_buttons">
+                        <button>-</button>
+                        <strong>{quantity}</strong>
+                        <button>+</button>
+                      </div>
 
-                <div className="foother">
-                  <div className="content_buttons">
-                    <button>-</button>
-                    <strong>0</strong>
-                    <button>+</button>
+                      <button className="trash">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          className=""
+                        >
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                          <path d="M3 6h18" />
+                          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
+                      </button>
+                    </div>
                   </div>
-
-                  <button className="trash">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      className=""
-                    >
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                      <path d="M3 6h18" />
-                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                    </svg>
-                  </button>
                 </div>
-              </div>
-            </div>
-          </Cart>
+              </Cart>
+            );
+          })}
 
           <ContentFinished>
             <div className="content_total">

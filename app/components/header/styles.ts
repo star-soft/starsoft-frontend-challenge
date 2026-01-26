@@ -16,6 +16,12 @@ export const ContainerBag = styled.div`
   gap: 10px;
   position: relative;
 
+  button {
+    background: transparent;
+    border: none;
+    line-height: 0;
+  }
+
   & p {
     font-size: 20px;
     font-weight: 400;
