@@ -6,6 +6,7 @@ import { Product } from "@/app/types/products";
 import { Button } from "../ui/button";
 import { addProductToCart } from "@/app/store/reducers/cart.action";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
+import { toast } from "sonner";
 
 export function Card(product: Product) {
   const { cart } = useAppSelector((state) => state.cartReducer);
@@ -13,6 +14,7 @@ export function Card(product: Product) {
 
   function handleByProduct() {
     dispacth(addProductToCart(product));
+    toast.success("Produto adicionado!");
   }
 
   const isInCart = cart.find((item) => item.product.id === product.id);

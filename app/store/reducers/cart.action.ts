@@ -27,4 +27,17 @@ export const updateQuantity = (payload: {
   payload,
 });
 
-export type CartActions = AddProductToCartAction | UpdateQuantityProductAction;
+interface RemoveProductToCartAction {
+  type: typeof CartActionTypes.removeProduct;
+  payload: number;
+}
+
+export const removeProduct = (payload: number): RemoveProductToCartAction => ({
+  type: CartActionTypes.removeProduct,
+  payload,
+});
+
+export type CartActions =
+  | AddProductToCartAction
+  | UpdateQuantityProductAction
+  | RemoveProductToCartAction;

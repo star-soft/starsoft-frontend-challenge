@@ -4,10 +4,15 @@ import {
   ContainerCheckout,
   ContanerCards,
   ContentFinished,
+  EmptyCart,
 } from "./styles";
 import { Button } from "../ui/button";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
-import { updateQuantity } from "@/app/store/reducers/cart.action";
+import {
+  removeProduct,
+  updateQuantity,
+} from "@/app/store/reducers/cart.action";
+import { toast } from "sonner";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -16,6 +21,11 @@ type CheckouProps = {
 export function Checkout({ CloseModal }: CheckouProps) {
   const { cart } = useAppSelector((state) => state.cartReducer);
   const dispatch = useAppDispatch();
+
+  function handleRemoveProduct(productId: number) {
+    dispatch(removeProduct(productId));
+    toast.success("Produto removido");
+  }
 
   return (
     <ContainerCheckout>
@@ -96,7 +106,10 @@ export function Checkout({ CloseModal }: CheckouProps) {
                         </button>
                       </div>
 
-                      <button className="trash">
+                      <button
+                        className="trash"
+                        onClick={() => handleRemoveProduct(product.id)}
+                      >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width="24"
@@ -121,17 +134,27 @@ export function Checkout({ CloseModal }: CheckouProps) {
             );
           })}
 
-          <ContentFinished>
-            <div className="content_total">
-              <div className="total">Total</div>
-              <div className="flex">
-                <Image src="/ellipse.png" alt="" width={29} height={29} />
-                <p>12 ETH</p>
+          {cart.length > 0 ? (
+            <ContentFinished>
+              <div className="content_total">
+                <div className="total">Total</div>
+                <div className="flex">
+                  <Image src="/ellipse.png" alt="" width={29} height={29} />
+                  <p>12 ETH</p>
+                </div>
               </div>
-            </div>
-
-            <Button variant="primary">FINALIZAR COMPRA</Button>
-          </ContentFinished>
+              <Button variant="primary">FINALIZAR COMPRA</Button>
+            </ContentFinished>
+          ) : (
+            <EmptyCart>
+              <Image src="/cart-empty.png" alt="" width={160} height={178} />
+              <h3>Seu carrinho está vazio.</h3>
+              <p> Que tal escolher um produto?</p>
+              <Button variant="primary" onClick={CloseModal}>
+                Continuar comprando
+              </Button>
+            </EmptyCart>
+          )}
         </ContanerCards>
       </div>
     </ContainerCheckout>

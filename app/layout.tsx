@@ -5,6 +5,7 @@ import { ProviderTheme } from "./providers/theme-provider";
 import { Header } from "./components/header";
 import { ReactQueryClientProvider } from "./providers/react-query";
 import { ProviderRedux } from "./providers/provider-redux";
+import { Toaster } from "sonner";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -46,6 +47,7 @@ export default function RootLayout({
               <ReactQueryClientProvider>
                 <Header />
                 {children}
+                <Toaster richColors position="top-right" />
               </ReactQueryClientProvider>
             </ProviderTheme>
           </ProviderRedux>
