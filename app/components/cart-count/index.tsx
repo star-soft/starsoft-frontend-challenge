@@ -12,6 +12,7 @@ export default function CartCount({ count }: { count: number }) {
     >
       <AnimatePresence mode="wait">
         <motion.span
+          style={{ lineHeight: 0 }}
           key={count}
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

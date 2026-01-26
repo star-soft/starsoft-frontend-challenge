@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
-import { Loader } from "lucide-react";
+import { Loader, Minus, Plus } from "lucide-react";
 import { createPortal } from "react-dom";
 import CartCount from "../cart-count";
 
@@ -126,7 +126,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                             )
                           }
                         >
-                          -
+                          <Minus size={18} />
                         </button>
                         <div className="count_wrapper">
                           <CartCount count={quantity} />
@@ -141,7 +141,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                             )
                           }
                         >
-                          +
+                          <Plus size={18} />
                         </button>
                       </div>
 
