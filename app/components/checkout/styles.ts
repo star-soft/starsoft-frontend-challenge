@@ -179,6 +179,13 @@ export const Cart = styled.div`
         }
       }
     }
+
+    button {
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
   }
 
   @media (max-width: 767px) {

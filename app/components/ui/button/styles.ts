@@ -26,4 +26,9 @@ export const BaseButton = styled.button<{ variant: "primary" | "secondary" }>`
     transform: translateY(0);
     transform: scale(0.98);
   }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 `;

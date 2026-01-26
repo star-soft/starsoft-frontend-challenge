@@ -56,6 +56,8 @@ export function Checkout({ CloseModal }: CheckouProps) {
     };
   }
 
+  const buttonIsDisabled = buyStatus === "loading" || buyStatus === "success";
+
   return createPortal(
     <ContainerCheckout
       initial={{ x: "100%" }}
@@ -117,6 +119,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                         style={{ position: "relative" }}
                       >
                         <button
+                          disabled={buttonIsDisabled}
                           onClick={() =>
                             dispatch(
                               updateQuantity({
@@ -132,6 +135,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                           <CartCount count={quantity} />
                         </div>
                         <button
+                          disabled={buttonIsDisabled}
                           onClick={() =>
                             dispatch(
                               updateQuantity({
@@ -147,6 +151,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
 
                       <button
                         className="trash"
+                        disabled={buttonIsDisabled}
                         onClick={() => handleRemoveProduct(product.id)}
                       >
                         <svg
@@ -185,7 +190,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
               <Button
                 variant="primary"
                 onClick={handleFinishedBuy}
-                disabled={buyStatus === "success"}
+                disabled={buttonIsDisabled}
               >
                 {buyStatus === "success" ? (
                   "COMPRA FINALIZADA!"
