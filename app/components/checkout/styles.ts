@@ -123,16 +123,3 @@ export const ContentFinished = styled.div`
     }
   }
 `;
-
-export const EmptyCart = styled.div`
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 12px;
-
-  h3 {
-    font-weight: 500;
-  }
-`;

@@ -1,10 +1,5 @@
 import Image from "next/image";
-import {
-  ContainerCheckout,
-  ContanerCards,
-  ContentFinished,
-  EmptyCart,
-} from "./styles";
+import { ContainerCheckout, ContanerCards, ContentFinished } from "./styles";
 import { Button } from "../ui/button";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 import { clearCart } from "@/app/store/reducers/cart.action";
@@ -14,6 +9,7 @@ import { useState } from "react";
 import { ArrowLeft, Loader } from "lucide-react";
 import { createPortal } from "react-dom";
 import { CartItem } from "./components/cart-item";
+import { EmptyCart } from "./components/empty-cart";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -98,14 +94,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
               </Button>
             </ContentFinished>
           ) : (
-            <EmptyCart>
-              <Image src="/cart-empty.png" alt="" width={160} height={178} />
-              <h3>Seu carrinho está vazio.</h3>
-              <p> Que tal escolher um produto?</p>
-              <Button variant="primary" onClick={CloseModal}>
-                Continuar comprando
-              </Button>
-            </EmptyCart>
+            <EmptyCart CloseModal={CloseModal} />
           )}
         </ContanerCards>
       </div>
