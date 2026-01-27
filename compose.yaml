@@ -1,0 +1,8 @@
+services:
+  app:
+    container_name: starsoft
+    image: next-app:v1
+    build: .
+    ports:
+    - "8080:3000"
+    
