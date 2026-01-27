@@ -19,7 +19,7 @@ export default function CartCount({ count }: { count: number }) {
           exit={{ y: -20, opacity: 0 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
         >
-          <strong>{count} </strong>
+          {count}
         </motion.span>
       </AnimatePresence>
     </div>

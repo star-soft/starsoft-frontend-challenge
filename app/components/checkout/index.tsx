@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
-import { ArrowLeft, Loader, Minus, Plus } from "lucide-react";
+import { ArrowLeft, Loader, Minus, Plus, Trash } from "lucide-react";
 import { createPortal } from "react-dom";
 import CartCount from "../cart-count";
 
@@ -100,6 +100,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                         style={{ position: "relative" }}
                       >
                         <button
+                          aria-label={`decrease quantity of ${product.name}`}
                           disabled={buttonIsDisabled}
                           onClick={() =>
                             dispatch(
@@ -116,6 +117,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
                           <CartCount count={quantity} />
                         </div>
                         <button
+                          aria-label={`increase quantity of ${product.name}`}
                           disabled={buttonIsDisabled}
                           onClick={() =>
                             dispatch(
@@ -131,26 +133,12 @@ export function Checkout({ CloseModal }: CheckouProps) {
                       </div>
 
                       <button
+                        aria-label={`remove ${product.name}`}
                         className="trash"
                         disabled={buttonIsDisabled}
                         onClick={() => handleRemoveProduct(product.id)}
                       >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          className=""
-                        >
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                          <path d="M3 6h18" />
-                          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                        </svg>
+                        <Trash />
                       </button>
                     </div>
                   </div>

@@ -1,8 +1,18 @@
 import { renderWithRedux } from "@/app/helpers/teste.helpers";
 import { Checkout } from ".";
-import { screen } from "@testing-library/dom";
-
+import { Product } from "@/app/types/products";
+import userEvent from "@testing-library/user-event";
+import { screen } from "@testing-library/react";
+import "@testing-library/jest-dom";
 describe("Checkout", () => {
+  const product: Product = {
+    id: 1,
+    name: "Backpack",
+    description: "lorem",
+    image: "https://softstar.s3.amazonaws.com/items/backpack.png",
+    price: "182.00000000",
+  };
+
   it("should not display the checkout button when the cart is empty", () => {
     renderWithRedux(<Checkout CloseModal={() => {}} />, {
       preloadedState: {
@@ -15,5 +25,22 @@ describe("Checkout", () => {
       name: /Finalizar compra/i,
     });
     expect(button).toBeNull();
+  });
+
+  it("should increase product quantity on increase click", async () => {
+    const { getByLabelText, findByText } = renderWithRedux(
+      <Checkout CloseModal={() => {}} />,
+      {
+        preloadedState: {
+          cartReducer: { cart: [{ product, quantity: 1 }] },
+        },
+      },
+    );
+
+    const user = userEvent.setup();
+    const increase = getByLabelText(/increase quantity of Backpack/i);
+    await user.click(increase);
+    const countDisplay = await findByText("2");
+    expect(countDisplay).toBeInTheDocument();
   });
 });
