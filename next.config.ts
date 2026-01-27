@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   compiler: {
     styledComponents: true,
   },
   images: {
-    domains: ["softstar.s3.amazonaws.com"],
+    remotePatterns: [new URL("https://softstar.s3.amazonaws.com/items/*")],
   },
 };
 
