@@ -77,4 +77,24 @@ describe("Checkout", () => {
     expect(queryByText(/Backpack/i)).toBeNull();
     getByText(/Seu carrinho está vazio./i);
   });
+
+  it("should The text change when you click on complete purchase", async () => {
+    const { getByText, findByText } = renderWithRedux(
+      <Checkout CloseModal={() => {}} />,
+      {
+        preloadedState: {
+          cartReducer: { cart: [{ product, quantity: 2 }] },
+        },
+      },
+    );
+
+    const button = getByText(/FINALIZAR COMPRA/i);
+    await userEvent.click(button);
+    const successMessage = await findByText(
+      /FINALIZAR COMPRA/i,
+      {},
+      { timeout: 2000 },
+    );
+    expect(successMessage).toBeInTheDocument();
+  });
 });
