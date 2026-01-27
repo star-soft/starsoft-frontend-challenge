@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, IBM_Plex_Sans } from "next/font/google";
 import StyledComponentsRegistry from "./lib/registry";
 import { ProviderTheme } from "./providers/theme-provider";
 import { Header } from "./components/header";
 import { ReactQueryClientProvider } from "./providers/react-query";
 import { ProviderRedux } from "./providers/provider-redux";
 import { Toaster } from "sonner";
+import { Foother } from "./components/footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+});
+
+const ibm = IBM_Plex_Sans({
+  variable: "--ibm-plex-sans",
+  subsets: ["greek"],
+  weight: ["400"],
 });
 
 export const metadata: Metadata = {
@@ -40,13 +47,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppins.className} antialiased`}>
+      <body className={`${poppins.className} ${ibm.variable} antialiased`}>
         <StyledComponentsRegistry>
           <ProviderRedux>
             <ProviderTheme>
               <ReactQueryClientProvider>
                 <Header />
                 {children}
+                <Foother />
                 <Toaster richColors position="top-right" />
               </ReactQueryClientProvider>
             </ProviderTheme>
