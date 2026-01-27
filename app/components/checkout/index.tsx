@@ -17,7 +17,7 @@ import { toast } from "sonner";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
-import { Loader, Minus, Plus } from "lucide-react";
+import { ArrowLeft, Loader, Minus, Plus } from "lucide-react";
 import { createPortal } from "react-dom";
 import CartCount from "../cart-count";
 
@@ -68,26 +68,7 @@ export function Checkout({ CloseModal }: CheckouProps) {
       <div className="content">
         <div className="header">
           <button onClick={CloseModal} className="circle">
-            <svg
-              width="34"
-              height="34"
-              viewBox="0 0 34 34"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M5.90283 17.0479H26.7362"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M14.3054 25.4149L5.90259 17.0482L14.3054 8.68018"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <ArrowLeft size={24} />
           </button>
           <div className="text">Mochila de Compras</div>
         </div>
