@@ -4,6 +4,7 @@ export const ContentFinished = styled.div`
   display: flex;
   flex-direction: column;
   gap: 30px;
+  padding-bottom: 40px;
   .content_total {
     margin-top: 50px;
     display: flex;
