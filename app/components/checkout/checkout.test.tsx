@@ -37,9 +37,8 @@ describe("Checkout", () => {
       },
     );
 
-    const user = userEvent.setup();
     const increase = getByLabelText(/increase quantity of Backpack/i);
-    await user.click(increase);
+    await userEvent.click(increase);
     const countDisplay = await findByText("2");
     expect(countDisplay).toBeInTheDocument();
   });
@@ -54,10 +53,24 @@ describe("Checkout", () => {
       },
     );
 
-    const user = userEvent.setup();
     const decrease = getByLabelText(/decrease quantity of Backpack/i);
-    await user.click(decrease);
+    await userEvent.click(decrease);
     const countDisplay = await findByText("1");
     expect(countDisplay).toBeInTheDocument();
+  });
+
+  it("should remove product on remove click", async () => {
+    const { getByLabelText, queryByText, getByText } = renderWithRedux(
+      <Checkout CloseModal={() => {}} />,
+      {
+        preloadedState: {
+          cartReducer: { cart: [{ product, quantity: 2 }] },
+        },
+      },
+    );
+    const removeButton = getByLabelText(/remove Backpack/i);
+    await userEvent.click(removeButton);
+    expect(queryByText(/Backpack/i)).toBeNull();
+    getByText(/Seu carrinho está vazio./i);
   });
 });
