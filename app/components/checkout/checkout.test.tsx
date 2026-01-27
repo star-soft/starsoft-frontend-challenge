@@ -40,7 +40,9 @@ describe("Checkout", () => {
     const increase = getByLabelText(/increase quantity of Backpack/i);
     await userEvent.click(increase);
     const countDisplay = await findByText("2");
+    const price = screen.getByText(/364\s+ETH/i, { selector: "p" });
     expect(countDisplay).toBeInTheDocument();
+    expect(price).toBeInTheDocument();
   });
 
   it("should decrease product quantity on decrease click", async () => {
@@ -56,7 +58,9 @@ describe("Checkout", () => {
     const decrease = getByLabelText(/decrease quantity of Backpack/i);
     await userEvent.click(decrease);
     const countDisplay = await findByText("1");
+    const price = screen.getByText(/182\s+ETH/i, { selector: "p" });
     expect(countDisplay).toBeInTheDocument();
+    expect(price).toBeInTheDocument();
   });
 
   it("should remove product on remove click", async () => {
