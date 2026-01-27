@@ -1,15 +1,13 @@
-import Image from "next/image";
-import { ContainerCheckout, ContanerCards, ContentFinished } from "./styles";
-import { Button } from "../ui/button";
+import { ContainerCheckout, ContanerCards } from "./styles";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
 import { clearCart } from "@/app/store/reducers/cart.action";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
-import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
-import { ArrowLeft, Loader } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { createPortal } from "react-dom";
 import { CartItem } from "./components/cart-item";
 import { EmptyCart } from "./components/empty-cart";
+import { FootherCart } from "./components/footer-cart";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -71,28 +69,12 @@ export function Checkout({ CloseModal }: CheckouProps) {
           })}
 
           {cart.length > 0 ? (
-            <ContentFinished>
-              <div className="content_total">
-                <div className="total">Total</div>
-                <div className="flex">
-                  <Image src="/ellipse.png" alt="" width={29} height={29} />
-                  <p>{formatToFixedNumber(productsTotalPrice)} ETH</p>
-                </div>
-              </div>
-              <Button
-                variant="primary"
-                onClick={handleFinishedBuy}
-                disabled={buttonIsDisabled}
-              >
-                {buyStatus === "success" ? (
-                  "COMPRA FINALIZADA!"
-                ) : (
-                  <div className="flex_btn">
-                    {buyStatus === "loading" && <Loader />} FINALIZAR COMPRA
-                  </div>
-                )}
-              </Button>
-            </ContentFinished>
+            <FootherCart
+              productsTotalPrice={productsTotalPrice}
+              buttonIsDisabled={buttonIsDisabled}
+              buyStatus={buyStatus}
+              handleFinishedBuy={handleFinishedBuy}
+            />
           ) : (
             <EmptyCart CloseModal={CloseModal} />
           )}
