@@ -43,4 +43,21 @@ describe("Checkout", () => {
     const countDisplay = await findByText("2");
     expect(countDisplay).toBeInTheDocument();
   });
+
+  it("should decrease product quantity on decrease click", async () => {
+    const { getByLabelText, findByText } = renderWithRedux(
+      <Checkout CloseModal={() => {}} />,
+      {
+        preloadedState: {
+          cartReducer: { cart: [{ product, quantity: 2 }] },
+        },
+      },
+    );
+
+    const user = userEvent.setup();
+    const decrease = getByLabelText(/decrease quantity of Backpack/i);
+    await user.click(decrease);
+    const countDisplay = await findByText("1");
+    expect(countDisplay).toBeInTheDocument();
+  });
 });
