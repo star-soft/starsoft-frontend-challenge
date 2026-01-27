@@ -1,6 +1,5 @@
 import Image from "next/image";
 import {
-  Cart,
   ContainerCheckout,
   ContanerCards,
   ContentFinished,
@@ -8,18 +7,13 @@ import {
 } from "./styles";
 import { Button } from "../ui/button";
 import { useAppDispatch, useAppSelector } from "@/app/hooks/redux";
-import {
-  clearCart,
-  removeProduct,
-  updateQuantity,
-} from "@/app/store/reducers/cart.action";
-import { toast } from "sonner";
+import { clearCart } from "@/app/store/reducers/cart.action";
 import { selectProductsTotalPrice } from "@/app/store/reducers/cart.selector";
 import { formatToFixedNumber } from "@/app/helpers/format-number";
 import { useState } from "react";
-import { ArrowLeft, Loader, Minus, Plus, Trash } from "lucide-react";
+import { ArrowLeft, Loader } from "lucide-react";
 import { createPortal } from "react-dom";
-import CartCount from "../cart-count";
+import { CartItem } from "./components/cart-item";
 
 type CheckouProps = {
   CloseModal: () => void;
@@ -32,11 +26,6 @@ export function Checkout({ CloseModal }: CheckouProps) {
   const [buyStatus, setbuyStatus] = useState<BuyStatus>("default");
   const productsTotalPrice = useAppSelector(selectProductsTotalPrice);
   const dispatch = useAppDispatch();
-
-  function handleRemoveProduct(productId: number) {
-    dispatch(removeProduct(productId));
-    toast.success("Produto removido");
-  }
 
   function handleFinishedBuy() {
     setbuyStatus("loading");
@@ -76,74 +65,12 @@ export function Checkout({ CloseModal }: CheckouProps) {
         <ContanerCards>
           {cart.map(({ product, quantity }) => {
             return (
-              <Cart key={product.id}>
-                <div className="content">
-                  <div className="image">
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      width={139}
-                      height={139}
-                    />
-                  </div>
-                  <div className="content_info">
-                    <h3 className="title">{product.name}</h3>
-                    <p className="description">{product.description}</p>
-                    <div className="price">
-                      <Image src="/ellipse.png" alt="" width={29} height={29} />
-                      <strong>{formatToFixedNumber(product.price)} ETH</strong>
-                    </div>
-
-                    <div className="foother">
-                      <div
-                        className="content_buttons"
-                        style={{ position: "relative" }}
-                      >
-                        <button
-                          aria-label={`decrease quantity of ${product.name}`}
-                          disabled={buttonIsDisabled}
-                          onClick={() =>
-                            dispatch(
-                              updateQuantity({
-                                productId: product.id,
-                                quantity: quantity - 1,
-                              }),
-                            )
-                          }
-                        >
-                          <Minus size={18} />
-                        </button>
-                        <div className="count_wrapper">
-                          <CartCount count={quantity} />
-                        </div>
-                        <button
-                          aria-label={`increase quantity of ${product.name}`}
-                          disabled={buttonIsDisabled}
-                          onClick={() =>
-                            dispatch(
-                              updateQuantity({
-                                productId: product.id,
-                                quantity: quantity + 1,
-                              }),
-                            )
-                          }
-                        >
-                          <Plus size={18} />
-                        </button>
-                      </div>
-
-                      <button
-                        aria-label={`remove ${product.name}`}
-                        className="trash"
-                        disabled={buttonIsDisabled}
-                        onClick={() => handleRemoveProduct(product.id)}
-                      >
-                        <Trash />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </Cart>
+              <CartItem
+                key={product.id}
+                product={product}
+                quantity={quantity}
+                buttonIsDisabled={buttonIsDisabled}
+              />
             );
           })}
 
