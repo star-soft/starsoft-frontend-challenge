@@ -43,6 +43,8 @@ export function Card(product: Product) {
             alt={product.name}
             width={210}
             height={195}
+            placeholder="blur"
+            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP88/tPPQAJYgN0mg7wMgAAAABJRU5ErkJggg=="
           />
         </motion.div>
       </ContainerImage>
