@@ -91,7 +91,7 @@ describe("Checkout", () => {
     const button = getByText(/FINALIZAR COMPRA/i);
     await userEvent.click(button);
     const successMessage = await findByText(
-      /FINALIZAR COMPRA/i,
+      /COMPRA FINALIZADA!/i,
       {},
       { timeout: 2000 },
     );
