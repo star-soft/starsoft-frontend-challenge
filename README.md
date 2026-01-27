@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 StarSoft - NFT
+Uma Landing Page moderna para listagem de produtos NFT, focada em uma experiência de compra fluida e arquitetura escalável.
 
-## Getting Started
+📋 Funcionalidades
 
-First, run the development server:
+● Listagem de Produtos: Exibição dinâmica de NFTs.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+● Gerenciamento de Carrinho: Adição de produtos, controle de quantidade (aumentar/diminuir) e remoção de itens.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+● Persistência de Dados: Todos os itens do carrinho são persistidos no localStorage, garantindo que os dados não sejam perdidos ao recarregar a página.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tecnologias e Arquitetura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Estado Global com Redux
+Optei pelo Redux para o gerenciamento de estado global. Esta escolha foi estratégica: como foi meu primeiro contato com a ferramenta, busquei entender a base e o fluxo de dados (actions, reducers, store) para consolidar o aprendizado em um cenário real.
 
-## Learn More
+### Qualidade de Código e Engenharia
 
-To learn more about Next.js, take a look at the following resources:
+Para manter o projeto sustentável e profissional, apliquei:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+● <b>Clean Code:</b> Organização em camadas como Service Layers, Hooks, Store, Providers e Helpers.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+●  <b>Padronização:</b> Configuração rigorosa de ESLint e Prettier.
 
-## Deploy on Vercel
+● <b>Git Hooks com Husky:</b> Utilizado para garantir a segurança nos commits e a aplicação de Conventional Commits.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Testes Automatizados
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A aplicação conta com uma suíte de testes abrangente utilizando <b>Jest</b> e <b>React Testing Library:</b> 
+
+● <b>Testes Unitários:</b> Verificação se as informações do produto são renderizadas corretamente.
+
+● <b>Testes de Integração:</b>  Teste do fluxo completo de manipulação de quantidades e exclusão de produtos.
+
+## 🐳 Como Executar
+
+ docker compose up -d
+ 
+ Em seguida acessar o host: http://localhost:8080/
